@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: zenkoo-backend
+    runtime: python
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn --worker-class gevent -w 1 server:app
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.0
